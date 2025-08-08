@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Bitcoin Notifier</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>💹 Crypto Price Notifier</h1>
+
+        <p class="instruction">
+            <strong>Step 1:</strong> Get your <b>Telegram Chat ID</b> using this bot 👉
+            <a href="https://t.me/userinfobot" target="_blank">Click here</a> to open <code>@userinfobot</code> in
+            Telegram.<br>
+            <strong>Step 2:</strong> Select the coin, set a threshold, and hit <b>Start</b>.
+        </p>
+
+        <label for="chatId">Telegram Chat ID:</label>
+        <input id="chatId" type="text" placeholder="e.g. 123456789" />
+
+        <label for="coin">Select Cryptocurrency:</label>
+        <select id="coin">
+            <option value="BTC">BTC - Bitcoin</option>
+            <option value="ETH">ETH - Ethereum</option>
+            <option value="XRP">XRP - Xrp</option>
+            <option value="USDT">USDT - Tether</option>
+        </select>
+
+
+        <label for="threshold">Threshold Price (USD):</label>
+        <input id="threshold" type="number" step="any" placeholder="e.g. 30000" />
+
+        <div class="buttons">
+            <button onclick="startNotifier()">▶️ Start</button>
+            <button onclick="stopNotifier()">⏹️ Stop</button>
+        </div>
+    </div>
+
+    <script>
+        async function startNotifier() {
+            const chatId = document.getElementById('chatId').value;
+            const coin = document.getElementById('coin').value;
+            const threshold = document.getElementById('threshold').value;
+
+            const response = await fetch('/start', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: chatId, coin: coin, threshold: threshold })
+            });
+
+            const data = await response.json();
+            alert(data.status);
+        }
+
+        async function stopNotifier() {
+            const response = await fetch('/stop', { method: 'POST' });
+            const data = await response.json();
+            alert(data.status);
+        }
+    </script>
+</body>
+
+</html>
